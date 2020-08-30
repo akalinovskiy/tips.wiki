@@ -13,17 +13,29 @@ hadoop distcp -m 200 hdfs://old-cluster-nn:8020/apps/hive/warehouse hdfs://new-c
 [root@prd ~]# curl -L -O -k https://downloads.mysql.com/archives/get/file/mysql-5.7.26-1.el7.x86_64.rpm-bundle.tar
 ```
 Разжимаем tar
-```[root@prd ~]# tar xvf mysql-5.7.26-1.el7.x86_64.rpm-bundle.tar -C mysql_rpms```
+```
+[root@prd ~]# tar xvf mysql-5.7.26-1.el7.x86_64.rpm-bundle.tar -C mysql_rpms
+```
 Устанавливаем скачанные rpm
-```[root@prd mysql_rpms]# yum localinstall *.rpm```
+```
+[root@prd mysql_rpms]# yum localinstall *.rpm
+```
 Удаляем старые mariadb-libs
-`rpm --nodeps -e mariadb-libs`
+```
+rpm --nodeps -e mariadb-libs
+```
 Запускаем сервис
-```[root@prd]# service mysqld start```
+```
+[root@prd]# service mysqld start
+```
 Смотрим пароль
-```[root@prd ~]# grep 'temporary password' /var/log/mysqld.log```
+```
+[root@prd ~]# grep 'temporary password' /var/log/mysqld.log
+```
 Меняем рутовый пароль и настройки 
-```[root@prd ~]# mysql_secure_installation```
+```
+[root@prd ~]# mysql_secure_installation
+```
 Создаём пользователя hive
 ```
 mysql -p
@@ -38,5 +50,15 @@ mysql> GRANT ALL PRIVILEGES ON hive.* TO 'hive'@'%';
 [admin@old-prd ~]$ scp mysql_hive_database_dump_20190913.sql root@prd:~/
 ```
 Необходимо поменять имя Namenode в дампе, например через vi (Esc :%s/hdfscluster/mlk-prd/g) меняем все old-cluster на new-cluster
-
+Имя кластера можно посмотреть в Ambari: HDFS → HDFS config в поиске ищем defaultFS
 ![alt text](https://github.com/akalinovskiy/tips/blob/master/imgs/hm1.png?raw=true)
+
+Накатываем изменённый дамп
+```
+[root@prd ~]# mysql -u hive -p hive < mysql_hive_database_dump_20190913.sql
+```
+Находим ссылку на JDBC driver https://dev.mysql.com/downloads/connector/j/ для 5.7
+
+<img src="https://github.com/akalinovskiy/tips/blob/master/imgs/hm2.png?raw=true" width="300"/>
+<br/>
+<img src="https://github.com/akalinovskiy/tips/blob/master/imgs/hm2_2.png?raw=true" width="50%"/>
