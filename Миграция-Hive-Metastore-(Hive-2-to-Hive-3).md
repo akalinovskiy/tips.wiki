@@ -1,3 +1,4 @@
+Переносим Hive Metastore 2 на новый кластер с Hive 3.
 Сначала необходимо перенести данные в /apps/hive/warehouse на новый кластер, например так:
 ```
 hadoop distcp -m 200 hdfs://old-cluster-nn:8020/apps/hive/warehouse hdfs://new-cluster-nn:8020/apps/hive/warehouse
