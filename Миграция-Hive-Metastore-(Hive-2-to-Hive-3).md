@@ -38,3 +38,5 @@ mysql> GRANT ALL PRIVILEGES ON hive.* TO 'hive'@'%';
 [admin@old-prd ~]$ scp mysql_hive_database_dump_20190913.sql root@prd:~/
 ```
 Необходимо поменять имя Namenode в дампе, например через vi (Esc :%s/hdfscluster/mlk-prd/g) меняем все old-cluster на new-cluster
+
+![alt text](https://github.com/akalinovskiy/tips/blob/master/imgs/hm1.png?raw=true)
