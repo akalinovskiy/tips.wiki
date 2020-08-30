@@ -123,17 +123,21 @@ Metastore schema version is not compatible. Hive Version: 3.1.0, Database Schema
 ```
 [root@new-metastore ~]# /usr/hdp/current/hive-server2/bin/schematool -upgradeSchemaFrom 2.1.2000 -dbType mysql -driver com.mysql.jdbc.Driver -url jdbc:mysql://new-metastore/hive -userName hive -passWord "<password>" -verbose
 ```
+
+Идем в Ambari -> Services/Hive останавливаем сервисы Actions/Stop 
 <br/>
-Идем в Ambari, Services/Hive останавливаем сервисы Actions/Stop 
 <img src="https://github.com/akalinovskiy/tips/blob/master/imgs/hm3.png?raw=true" width="300"/>
 <br/>
 Переключаем Metastore на новый MySQL Hive/Configs/Database
+<br/>
 <img src="https://github.com/akalinovskiy/tips/blob/master/imgs/hm4.png?raw=true" width="50%"/>
 <br/>
 Подтверждаем предложенные параметры
+<br/>
 <img src="https://github.com/akalinovskiy/tips/blob/master/imgs/hm5.png?raw=true" width="50%"/>
 <br/>
 Запускаем сервисы
+<br/>
 <img src="https://github.com/akalinovskiy/tips/blob/master/imgs/hm6.png?raw=true" width="300"/>
 <br/>
 На данном этапе уже всё работает, но в Hive 3 разнесли каталоги hive и spark и если нужно использовать [Hive Warehouse Connector](https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.4/integrating-hive/content/hive-etl-example.html) или как раньше использовать один)
